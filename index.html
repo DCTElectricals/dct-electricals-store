@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Quality electrical supplies and lighting for homes, businesses and projects.">
+  <title>DCT Electricals &amp; Lightings</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #101a2b;
+      --navy-deep: #09111e;
+      --navy-soft: #17243a;
+      --gold: #e7bd65;
+      --gold-light: #f5d992;
+      --cream: #f5f1e8;
+      --muted: #aab4c3;
+      --line: rgba(231, 189, 101, .25);
+      --serif: Georgia, "Times New Roman", serif; 
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; background: var(--navy); color: var(--cream); }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    .hidden { display: none !important; }
+    .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--gold); font-size: .73rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    .gold { color: var(--gold); }
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(9,17,30,.94); backdrop-filter: blur(16px); }
+    .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 215px; }
+    .brand-mark { width: 150px; height: 72px; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; }
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-mark svg { width: 30px; height: 30px; }
+    .brand-name { font: 700 1rem var(--serif); letter-spacing: .09em; line-height: 1.15; }
+    .brand-sub { display: block; margin-top: 5px; color: var(--muted); font: 700 .57rem "Segoe UI", Arial, sans-serif; letter-spacing: .15em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); color: #d7dce5; font-size: .84rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 21px; border: 1px solid transparent; border-radius: 5px; background: var(--gold); color: #171616; font-size: .83rem; font-weight: 800; cursor: pointer; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+    .button:hover { transform: translateY(-2px); background: var(--gold-light); }
+    .button-outline { border-color: rgba(231,189,101,.65); background: transparent; color: var(--cream); }
+    .button-outline:hover { background: rgba(231,189,101,.1); }
+    .button-small { min-height: 39px; padding-inline: 15px; font-size: .77rem; }
+    .text-button { padding: 8px 0; border: 0; background: none; color: var(--gold-light); font-weight: 700; cursor: pointer; }
+    .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 82% 44%, rgba(183,139,62,.13), transparent 34%), linear-gradient(125deg,#101a2b 0%,#14243c 62%,#111b2b 100%); }
+    .hero::before { position: absolute; inset: 0; content: ""; opacity: .16; pointer-events: none; background-image: linear-gradient(30deg,transparent 48%,rgba(255,255,255,.12) 49%,transparent 50%),linear-gradient(150deg,transparent 48%,rgba(255,255,255,.1) 49%,transparent 50%); background-size: 112px 96px; mask-image: linear-gradient(90deg,transparent,black); }
+    .hero-grid { position: relative; min-height: 500px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 45px; padding-block: 65px; }
+    .hero-copy { max-width: 605px; }
+    .hero-copy h1 { margin: 18px 0 17px; font: 700 clamp(2.6rem, 5vw, 4.45rem)/1.04 var(--serif); letter-spacing: -.035em; }
+    .hero-copy h1 span { color: var(--gold); }
+    .hero-copy p { max-width: 555px; color: #c1cad6; font-size: 1rem; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 34px; color: #c5cbd4; font-size: .76rem; }
+    .trust-row span { display: flex; align-items: center; gap: 7px; }
+    .trust-row b { color: var(--gold); font-size: 1rem; }
+    .hero-art { position: relative; min-height: 360px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(231,189,101,.32); border-radius: 46% 46% 7px 7px; background: radial-gradient(ellipse at 50% 43%,#8d744c 0%,#4a3e32 17%,#1d2834 49%,#101827 74%); box-shadow: 0 26px 65px rgba(0,0,0,.4), inset 0 0 60px rgba(0,0,0,.27); }
+    .hero-art.has-image { background-position: center; background-size: cover; border-radius: 8px; }
+    .hero-art.has-image::before { background: none; }
+    .hero-art::before { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg,rgba(255,255,255,.05),transparent 40%), repeating-linear-gradient(130deg,transparent 0 45px,rgba(255,255,255,.025) 46px 47px); }
+    .hero-art-content { position: relative; width: 100%; height: 100%; min-height: 360px; display: grid; place-items: center; }
+    .lamp-scene { position: relative; width: 80%; height: 79%; }
+    .ceiling-line { position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #d6bb84; box-shadow: 0 0 15px #f4d186; }
+    .pendant { position: absolute; top: 0; width: 2px; height: 38%; background: linear-gradient(#d7c18e,#b38a45); }
+    .pendant::after { position: absolute; bottom: -27px; left: -28px; width: 58px; height: 29px; content: ""; border: 2px solid #d5b972; border-radius: 3px 3px 28px 28px; background: radial-gradient(ellipse at 50% 4%,rgba(255,230,174,.85),rgba(211,153,65,.2) 60%,transparent); box-shadow: 0 19px 31px rgba(255,191,89,.22); }
+    .pendant-one { left: 20%; height: 33%; transform: rotate(4deg); }
+    .pendant-two { left: 51%; height: 48%; }
+    .pendant-three { left: 79%; height: 27%; transform: rotate(-4deg); }
+    .hero-art-plinth { position: absolute; right: 0; bottom: 1%; width: 100%; height: 38%; border: 1px solid rgba(237,201,133,.25); border-bottom: 0; background: linear-gradient(90deg,#4c453e,#252d35 45%,#655449); box-shadow: 0 -24px 70px rgba(239,173,77,.12); }
+    .hero-art-plinth::before { position: absolute; top: 10px; left: 10%; width: 80%; height: 4px; content: ""; background: linear-gradient(90deg,transparent,#e0bd79,transparent); }
+    .hero-caption { position: absolute; right: 17px; bottom: 17px; padding: 9px 13px; border: 1px solid rgba(231,189,101,.35); background: rgba(9,17,30,.74); color: var(--gold-light); font-size: .69rem; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-art.has-image .hero-art-content { display: none; }
+    .hero-art.has-image .hero-caption { display: none; }
+    .metrics { border-bottom: 1px solid rgba(255,255,255,.07); background: var(--navy-deep); }
+    .metrics-inner { display: grid; grid-template-columns: repeat(3,1fr); gap: 25px; padding-block: 22px; }
+    .metric { display: flex; align-items: center; justify-content: center; gap: 13px; color: #c9d0dc; font-size: .79rem; }
+    .metric-icon { color: var(--gold); font-size: 1.3rem; }
+    .metric strong { display: block; margin-bottom: 3px; color: var(--cream); font-size: .85rem; }
+    .section { padding-block: 86px; }
+    .section-heading { max-width: 670px; margin: 0 auto 34px; text-align: center; }
+    .section-heading h2 { margin: 11px 0 12px; font: 700 clamp(2rem,4vw,2.85rem)/1.15 var(--serif); }
+    .section-heading p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.7; }
+    .category-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .category-card { min-height: 198px; padding: 26px; border: 1px solid var(--line); border-radius: 7px; background: linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008)); transition: border-color .2s ease,transform .2s ease; }
+    .category-card:hover { transform: translateY(-4px); border-color: rgba(231,189,101,.7); }
+    .category-icon { width: 45px; height: 45px; display: grid; place-items: center; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 50%; color: var(--gold); font-size: 1.18rem; }
+    .category-card h3 { margin: 0 0 9px; font: 700 1.25rem var(--serif); }
+    .category-card p { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.6; }
+    .catalog-section { border-block: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg,rgba(255,255,255,.018),transparent 75%); }
+    .catalog-top { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 28px; }
+    .catalog-top h2 { margin: 10px 0 0; font: 700 clamp(2rem,4vw,2.7rem) var(--serif); }
+    .catalog-top p { max-width: 460px; margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.6; }
+    .product-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; }
+    .product-card { overflow: hidden; border: 1px solid rgba(255,255,255,.09); border-radius: 7px; background: #141f31; }
+    .product-image { position: relative; height: 188px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 45%,rgba(231,189,101,.18),transparent 58%),linear-gradient(145deg,#202e41,#111a28); }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; }
+    .product-symbol { color: rgba(231,189,101,.78); font-size: 3.2rem; filter: drop-shadow(0 0 17px rgba(231,189,101,.32)); }
+    .product-body { padding: 18px 17px 17px; }
+    .product-category { color: var(--gold); font-size: .65rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .product-body h3 { min-height: 44px; margin: 8px 0 6px; font: 700 1.12rem/1.3 var(--serif); }
+    .product-body p { min-height: 39px; margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
+    .product-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 17px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.08); }
+    .product-price { color: var(--gold-light); font-size: .8rem; font-weight: 700; }
+    .quote-link { border: 0; background: none; color: var(--cream); font-size: .72rem; font-weight: 700; cursor: pointer; }
+    .quote-link:hover { color: var(--gold); }
+    .about-section { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
+    .about-seal { min-height: 300px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: radial-gradient(ellipse at 50% 50%,rgba(231,189,101,.14),transparent 57%),#101827; }
+    .about-seal svg { width: 130px; height: 130px; color: var(--gold); filter: drop-shadow(0 0 24px rgba(231,189,101,.22)); }
+    .about-copy h2 { margin: 12px 0 16px; font: 700 clamp(2rem,4vw,2.8rem)/1.15 var(--serif); }
+    .about-copy p { color: #b7c0cd; font-size: .92rem; line-height: 1.8; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 24px; }
+    .about-point { display: flex; align-items: center; gap: 9px; color: #e4e6ea; font-size: .81rem; }
+    .about-point b { color: var(--gold); }
+    .contact-section { padding-top: 0; }
+    .contact-panel { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; padding: 36px 40px; border: 1px solid rgba(231,189,101,.4); border-radius: 8px; background: linear-gradient(120deg,rgba(231,189,101,.1),rgba(255,255,255,.02)); }
+    .contact-panel h2 { margin: 10px 0; font: 700 clamp(1.7rem,3vw,2.4rem) var(--serif); }
+    .contact-panel p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+    .contact-details { display: grid; gap: 12px; color: #d7dce5; font-size: .84rem; }
+    .contact-details span { color: var(--gold); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    footer { border-top: 1px solid rgba(255,255,255,.08); background: var(--navy-deep); }
+    .footer-inner { min-height: 83px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: #98a2b1; font-size: .73rem; }
+    .footer-admin { color: #9aa4b4; font-size: .69rem; }
+
+    .admin-view { min-height: 100vh; background: #0c1421; }
+    .admin-header { border-bottom: 1px solid rgba(255,255,255,.08); background: #101a2b; }
+    .admin-header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .admin-brand { display: flex; align-items: center; gap: 12px; font: 700 1.12rem var(--serif); }
+    .admin-brand img { width: 37px; height: 37px; border-radius: 50%; object-fit: cover; }
+    .admin-brand .auth-logo { width: 150px; height: 72px; border: 0; border-radius: 0; }
+    .admin-brand .auth-logo img { width: 100%; height: 100%; border-radius: 0; object-fit: contain; }
+    .admin-header-actions { display: flex; gap: 9px; }
+    .admin-main { width: min(1120px,calc(100% - 40px)); margin: 0 auto; padding-block: 37px 70px; }
+    .admin-title-row { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+    .admin-title-row h1 { margin: 5px 0 0; font: 700 clamp(1.8rem,4vw,2.55rem) var(--serif); }
+    .admin-title-row p { margin: 7px 0 0; color: var(--muted); font-size: .83rem; }
+    .admin-tabs { display: flex; gap: 7px; margin-bottom: 23px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .admin-tab { padding: 10px 14px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #aeb8c7; font-size: .82rem; cursor: pointer; }
+    .admin-tab.active { border-color: var(--line); background: rgba(231,189,101,.08); color: var(--gold-light); }
+    .admin-card { padding: 23px; border: 1px solid rgba(255,255,255,.1); border-radius: 7px; background: #131f31; }
+    .admin-card h2 { margin: 0 0 7px; font: 700 1.28rem var(--serif); }
+    .admin-card > p { margin: 0 0 21px; color: var(--muted); font-size: .81rem; line-height: 1.55; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .stat-card { min-height: 112px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: 6px; background: rgba(231,189,101,.05); }
+    .stat-card strong { color: var(--gold-light); font: 700 2rem var(--serif); }
+    .stat-card span { color: #b6c0cd; font-size: .79rem; }
+    .admin-product-list { display: grid; gap: 10px; }
+    .admin-product { display: grid; grid-template-columns: 66px 1fr auto; align-items: center; gap: 14px; padding: 11px; border: 1px solid rgba(255,255,255,.08); border-radius: 6px; background: rgba(255,255,255,.018); }
+    .admin-product-thumb { width: 66px; height: 58px; display: grid; place-items: center; overflow: hidden; border-radius: 4px; background: #202c3d; color: var(--gold); }
+    .admin-product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .admin-product-meta strong { display: block; margin-bottom: 5px; font-size: .9rem; }
+    .admin-product-meta span { color: var(--muted); font-size: .73rem; }
+    .admin-product-actions { display: flex; gap: 8px; }
+    .admin-product-actions button { padding: 8px 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 4px; background: transparent; font-size: .73rem; cursor: pointer; }
+    .admin-product-actions button:hover { border-color: var(--gold); color: var(--gold-light); }
+    .admin-product-actions .delete-button:hover { border-color: #e78d83; color: #ffaaa0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #d8dee8; font-size: .78rem; font-weight: 700; }
+    .field input, .field textarea, .field select { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 4px; outline: none; background: #0d1726; color: var(--cream); }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--gold); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .image-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; min-height: 54px; }
+    .image-preview { width: 66px; height: 55px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.13); border-radius: 4px; background: #0d1726; color: #758195; font-size: .69rem; }
+    .image-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .image-picker input[type=file] { max-width: 100%; color: #bbc4d0; font-size: .75rem; }
+    .help-text { color: #909bad; font-size: .7rem; line-height: 1.5; }
+    .notice { margin: 0 0 16px; padding: 11px 13px; border: 1px solid rgba(231,189,101,.3); border-radius: 4px; background: rgba(231,189,101,.07); color: #eed9ac; font-size: .79rem; line-height: 1.5; }
+    .notice.error { border-color: rgba(236,120,110,.48); background: rgba(236,120,110,.08); color: #ffc0b8; }
+    .auth-wrap { width: min(470px,calc(100% - 36px)); margin: 8vh auto; }
+    .auth-card { padding: 30px; border: 1px solid rgba(231,189,101,.3); border-radius: 8px; background: #131f31; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    .auth-card h1 { margin: 10px 0 8px; font: 700 2rem var(--serif); }
+    .auth-card > p { margin: 0 0 22px; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+    .auth-card .field + .field { margin-top: 14px; }
+    .auth-card .button { width: 100%; margin-top: 17px; }
+    .auth-logo { width: 55px; height: 55px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; color: var(--gold); }
+    .auth-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .auth-card .auth-logo { width: 150px; height: 72px; border: 0; border-radius: 0; }
+    .auth-card .auth-logo img { object-fit: contain; }
+
+    .modal-backdrop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(3,8,15,.78); backdrop-filter: blur(5px); }
+    .modal { width: min(540px,100%); max-height: min(85vh,760px); overflow: auto; padding: 25px; border: 1px solid rgba(231,189,101,.35); border-radius: 8px; background: #142033; box-shadow: 0 20px 70px rgba(0,0,0,.55); }
+    .modal-head { display: flex; align-items: start; justify-content: space-between; gap: 14px; margin-bottom: 17px; }
+    .modal-head h2 { margin: 5px 0 0; font: 700 1.55rem var(--serif); }
+    .icon-button { width: 35px; height: 35px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; background: transparent; color: #dbe0e9; cursor: pointer; }
+    .quote-items { display: grid; gap: 8px; margin: 0 0 16px; }
+    .quote-item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.09); border-radius: 4px; color: #e5e9ef; font-size: .79rem; }
+    .quote-item button { border: 0; background: none; color: #f2a59a; cursor: pointer; }
+    .toast { position: fixed; z-index: 80; right: 20px; bottom: 20px; max-width: min(400px,calc(100% - 40px)); padding: 13px 17px; border: 1px solid var(--line); border-radius: 5px; background: #1d2b40; color: var(--cream); box-shadow: 0 10px 30px rgba(0,0,0,.3); font-size: .82rem; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr .85fr; gap: 24px; min-height: 450px; }
+      .hero-art, .hero-art-content { min-height: 310px; }
+      .product-grid { grid-template-columns: repeat(2,1fr); }
+      .category-grid { grid-template-columns: repeat(2,1fr); }
+      .about-section { gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 34px,560px); }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .brand { min-width: 0; gap: 8px; }
+      .brand-mark { width: 112px; height: 54px; }
+      .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 17px; border-bottom: 1px solid var(--line); background: #0b1422; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 4px; }
+      .header-actions { gap: 7px; }
+      .header-actions .button { min-height: 39px; padding-inline: 12px; font-size: .72rem; }
+      .menu-toggle { display: grid; place-items: center; }
+      .hero-grid { grid-template-columns: 1fr; gap: 29px; padding-block: 49px 35px; }
+      .hero-copy h1 { max-width: 550px; font-size: clamp(2.45rem,11vw,3.8rem); }
+      .hero-copy p { font-size: .91rem; }
+      .hero-art, .hero-art-content { min-height: 240px; }
+      .trust-row { gap: 13px; font-size: .7rem; }
+      .metrics-inner { grid-template-columns: 1fr; gap: 14px; padding-block: 19px; }
+      .metric { justify-content: start; }
+      .section { padding-block: 63px; }
+      .category-grid { grid-template-columns: 1fr; }
+      .category-card { min-height: 0; }
+      .catalog-top { align-items: start; flex-direction: column; }
+      .catalog-top p { max-width: none; }
+      .product-grid { gap: 10px; }
+      .product-image { height: 145px; }
+      .product-body { padding: 14px 12px; }
+      .product-body h3 { font-size: 1rem; }
+      .product-foot { align-items: start; flex-direction: column; }
+      .about-section { grid-template-columns: 1fr; gap: 27px; }
+      .about-seal { min-height: 230px; }
+      .contact-panel { grid-template-columns: 1fr; padding: 25px 22px; }
+      .footer-inner { align-items: start; flex-direction: column; justify-content: center; padding-block: 20px; }
+      .admin-main { width: min(100% - 28px,600px); padding-top: 25px; }
+      .admin-title-row { align-items: start; flex-direction: column; }
+      .admin-card { padding: 17px; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .admin-product { grid-template-columns: 52px 1fr; gap: 10px; }
+      .admin-product-thumb { width: 52px; height: 49px; }
+      .admin-product-actions { grid-column: 2; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .admin-tabs { overflow-x: auto; }
+      .admin-tab { white-space: nowrap; }
+      .admin-header-inner { min-height: 64px; }
+      .admin-brand { font-size: .95rem; }
+      .admin-header-actions .button { padding-inline: 11px; }
+      .auth-wrap { margin-top: 5vh; }
+      .auth-card { padding: 23px; }
+    }
+    @media (max-width: 390px) {
+      .header-actions .admin-entry { display: none; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-image { height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="storefront">
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#" aria-label="DCT Electricals home"><span class="brand-mark" id="brandMark"></span></a>
+        <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+          <a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="button button-outline button-small" id="quoteOpen" type="button">Quote list <span id="quoteCount">0</span></button>
+          <a class="button button-small admin-entry" href="#admin">Admin</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </header>
+    <section class="hero" id="home">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow" data-store="eyebrow">DCT Electricals &amp; Lightings</div>
+          <h1 data-store="headline">Bright ideas.<br><span>Reliable power.</span></h1>
+          <p data-store="intro">Find quality electrical supplies and lighting for your home, business or next big project. Thoughtfully selected products, dependable service, and expert help when you need it.</p>
+          <div class="hero-actions">
+            <a class="button" href="#products">Explore products <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#contact">Talk to our team</a>
+          </div>
+          <div class="trust-row"><span><b>✦</b> Quality you can trust</span><span><b>⚡</b> Reliable solutions</span><span><b>✓</b> Friendly support</span></div>
+        </div>
+        <div class="hero-art" id="heroArt" aria-label="Lighting display">
+          <div class="hero-art-content"><div class="lamp-scene"><div class="ceiling-line"></div><i class="pendant pendant-one"></i><i class="pendant pendant-two"></i><i class="pendant pendant-three"></i><div class="hero-art-plinth"></div></div></div>
+          <div class="hero-caption">Light up your space</div>
+        </div>
+      </div>
+    </section>
+    <section class="metrics" aria-label="Our commitments">
+      <div class="shell metrics-inner">
+        <div class="metric"><span class="metric-icon">◇</span><span><strong>Quality assured</strong>Products chosen with care</span></div>
+        <div class="metric"><span class="metric-icon">⚡</span><span><strong>Fast &amp; reliable</strong>Service you can count on</span></div>
+        <div class="metric"><span class="metric-icon">◉</span><span><strong>Expert support</strong>Help from selection to setup</span></div>
+      </div>
+    </section>
+    <section class="section" id="services">
+      <div class="shell">
+        <div class="section-heading">
+          <div class="eyebrow">What we offer</div>
+          <h2>Everything for a <span class="gold">brighter, safer</span> space</h2>
+          <p>From the smallest switch to statement lighting, explore everyday essentials and finishing touches for every kind of space.</p>
+        </div>
+        <div class="category-grid">
+          <article class="category-card"><div class="category-icon">⌁</div><h3>Electrical essentials</h3><p>Wires, switches, sockets, protective devices and the dependable basics every project needs.</p></article>
+          <article class="category-card"><div class="category-icon">✧</div><h3>Lighting &amp; chandeliers</h3><p>Ceiling lights, bulbs, chandeliers and lighting accents to make every room feel just right.</p></article>
+          <article class="category-card"><div class="category-icon">⌂</div><h3>Home &amp; project supplies</h3><p>Practical electrical products and lighting options for homes, businesses and ongoing projects.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section catalog-section" id="products">
+      <div class="shell">
+        <div class="catalog-top">
+          <div><div class="eyebrow">The DCT collection</div><h2>Popular products</h2></div>
+          <p>Browse a selection of our range. Add products to your quote list and tell us what you need—our team will help with availability and pricing.</p>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="section" id="about">
+      <div class="shell about-section">
+        <div class="about-seal">
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M60 10C38 10 20 27 20 49c0 16 8 27 21 38l4 20h30l4-20c13-11 21-22 21-38 0-22-18-39-40-39Z" stroke="currentColor" stroke-width="4"/><path d="M60 31c-7 0-12 5-12 12 0 6 5 10 12 15 7-5 12-9 12-15 0-7-5-12-12-12Zm0 27v18l-11 9 14-4 7-12" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">A little about us</div>
+          <h2>Good service is part of every <span class="gold">bright idea.</span></h2>
+          <p>DCT Electricals and Lightings helps people find quality electrical essentials and lighting for everyday needs and special projects. We believe choosing the right product should feel straightforward, with a helpful team ready to guide you.</p>
+          <div class="about-points"><div class="about-point"><b>✦</b> Quality-focused range</div><div class="about-point"><b>✦</b> Helpful recommendations</div><div class="about-point"><b>✦</b> Products for every space</div><div class="about-point"><b>✦</b> Personal customer care</div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section contact-section" id="contact">
+      <div class="shell contact-panel">
+        <div>
+          <div class="eyebrow">Let's talk</div>
+          <h2>Have a project in mind?</h2>
+          <p>Tell us what you are looking for and we will help you find the right electrical or lighting solution.</p>
+          <div class="contact-actions" id="contactActions"><a class="button" href="#products">Browse products</a></div>
+        </div>
+        <div class="contact-details" id="contactDetails">
+          <div><span>✦</span> Contact details will be added soon.</div>
+          <div><span>⌖</span> Visit or delivery information coming soon.</div>
+        </div>
+      </div>
+    </section>
+    <footer><div class="shell footer-inner"><span>© <span id="year"></span> <span data-store="footerBrand">DCT Electricals and Lightings</span>. All rights reserved.</span><span><a class="footer-admin" href="#admin">Store administration</a></span></div></footer>
+  </main>
+
+  <main id="adminView" class="admin-view hidden">
+    <header class="admin-header"><div class="shell admin-header-inner">
+      <div class="admin-brand"><span class="auth-logo" id="adminLogo"><span class="gold">✦</span></span><span>DCT <span class="gold">Store Admin</span></span></div>
+      <div class="admin-header-actions"><a class="button button-outline button-small" href="#home">View store</a><button class="button button-small hidden" id="logoutButton" type="button">Log out</button></div>
+    </div></header>
+    <div id="authView" class="auth-wrap"></div>
+    <div id="dashboardView" class="admin-main hidden"></div>
+  </main>
+
+  <div class="modal-backdrop hidden" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">Your enquiry</div><h2 id="quoteTitle">Request a quote</h2></div><button class="icon-button" id="quoteClose" type="button" aria-label="Close">✕</button></div>
+      <div class="quote-items" id="quoteItems"></div>
+      <form id="quoteForm">
+        <div class="field"><label for="customerName">Your name</label><input id="customerName" name="name" autocomplete="name" required></div>
+        <div class="field" style="margin-top:13px"><label for="customerContact">Your phone or email</label><input id="customerContact" name="contact" required></div>
+        <div class="field" style="margin-top:13px"><label for="quoteMessage">Anything else we should know?</label><textarea id="quoteMessage" name="message" placeholder="Quantities, preferred style, project details..."></textarea></div>
+        <div id="quoteNotice" class="notice hidden" style="margin-top:13px"></div>
+        <button class="button" type="submit" style="width:100%;margin-top:17px">Continue to send enquiry <span aria-hidden="true">→</span></button>
+        <p class="help-text" style="margin:12px 0 0">Your enquiry will open WhatsApp or your email app so you can send it directly to DCT.</p>
+      </form>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    "use strict";
+    const IMAGE_BUCKET = "dct-store-images";
+    const supabaseConfig = window.DCT_SUPABASE_CONFIG || {};
+    const ADMIN_EMAIL = String(supabaseConfig.adminEmail || "").trim().toLowerCase();
+    const backendConfigured = Boolean(supabaseConfig.url && supabaseConfig.anonKey && ADMIN_EMAIL && window.supabase);
+    const supabaseClient = backendConfigured
+      ? window.supabase.createClient(supabaseConfig.url, supabaseConfig.anonKey)
+      : null;
+    const defaultStore = {
+      brand: "D.C.T",
+      businessName: "DCT Electricals and Lightings",
+      eyebrow: "DCT Electricals & Lightings",
+      headline: "Bright ideas.<br><span>Reliable power.</span>",
+      intro: "Find quality electrical supplies and lighting for your home, business or next big project. Thoughtfully selected products, dependable service, and expert help when you need it.",
+      phone: "",
+      whatsapp: "",
+      email: "",
+      address: "",
+      logo: "",
+      heroImage: "",
+      currency: "GHS",
+      products: [
+        { id: "p-wire", name: "Electrical wires & cables", category: "Electricals", description: "Dependable wiring options for home and project installations.", price: "", image: "", symbol: "⌁" },
+        { id: "p-light", name: "LED lights & bulbs", category: "Lighting", description: "Bright, efficient lighting for all kinds of spaces.", price: "", image: "", symbol: "✧" },
+        { id: "p-switch", name: "Switches & sockets", category: "Electricals", description: "Everyday electrical fittings with practical, clean designs.", price: "", image: "", symbol: "⏻" },
+        { id: "p-chandelier", name: "Chandeliers & pendants", category: "Lighting", description: "Make a statement with lighting that brings a room together.", price: "", image: "", symbol: "♧" }
+      ]
+    };
+    let storeData;
+    let currentUser = null;
+    let currentAdminTab = "products";
+    let productImageDraft = "";
+    let siteImageDraft = { logo: null, heroImage: null };
+    let quoteCart = [];
+    let toastTimer;
+    let liveChannel = null;
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    const cleanText = value => String(value ?? "").trim();
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 3400);
+    }
+    function showError(container, message) {
+      const notice = container.querySelector(".form-notice");
+      if (!notice) return;
+      notice.textContent = message;
+      notice.classList.remove("hidden");
+      notice.classList.add("error");
+    }
+    function setFormNotice(container, message, error = false) {
+      const notice = container.querySelector(".form-notice");
+      if (!notice) return;
+      notice.textContent = message;
+      notice.classList.toggle("hidden", !message);
+      notice.classList.toggle("error", error);
+    }
+    function svgLogo() {
+      return '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4c-9 0-16 7-16 16 0 6 3 10 8 14l2 9h12l2-9c5-4 8-8 8-14 0-9-7-16-16-16Z" stroke="currentColor" stroke-width="2.4"/><path d="M24 14c-3 0-5 2-5 5 0 3 2 4 5 6 3-2 5-3 5-6 0-3-2-5-5-5Zm0 11v8l-4 3 5-1 3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+    function renderBranding() {
+      document.title = `${storeData.businessName || "DCT Electricals and Lightings"}`;
+      document.querySelectorAll('[data-store="brand"]').forEach(node => node.textContent = storeData.brand || "D.C.T");
+      document.querySelectorAll('[data-store="eyebrow"]').forEach(node => node.textContent = storeData.eyebrow || "DCT Electricals & Lightings");
+      document.querySelectorAll('[data-store="intro"]').forEach(node => node.textContent = storeData.intro || "");
+      document.querySelectorAll('[data-store="headline"]').forEach(node => node.innerHTML = escapeHTML(storeData.headline || "Bright ideas. Reliable power.").replace(/&lt;br&gt;/g, "<br>").replace(/&lt;span&gt;/g, '<span>').replace(/&lt;\/span&gt;/g, "</span>"));
+      document.querySelectorAll('[data-store="footerBrand"]').forEach(node => node.textContent = storeData.businessName || "DCT Electricals and Lightings");
+      const brandMark = $("#brandMark");
+      brandMark.innerHTML = `<img src="${storeData.logo || "assets/dct-logo.jpg"}" alt="${escapeHTML(storeData.businessName || "DCT Electricals and Lightings")} logo">`;
+      const adminLogo = $("#adminLogo");
+      adminLogo.innerHTML = `<img src="${storeData.logo || "assets/dct-logo.jpg"}" alt="DCT logo">`;
+      const hero = $("#heroArt");
+      const heroImage = storeData.heroImage || "assets/dct-chandelier.jpg";
+      hero.classList.add("has-image");
+      hero.style.backgroundImage = `url("${heroImage}")`;
+      renderContact();
+    }
+    function renderContact() {
+      const details = [];
+      if (storeData.phone) details.push(`<div><span>☎</span> ${escapeHTML(storeData.phone)}</div>`);
+      if (storeData.email) details.push(`<div><span>✉</span> ${escapeHTML(storeData.email)}</div>`);
+      if (storeData.address) details.push(`<div><span>⌖</span> ${escapeHTML(storeData.address)}</div>`);
+      if (!details.length) details.push('<div><span>✦</span> Contact details will be added soon.</div>', '<div><span>⌖</span> Visit or delivery information coming soon.</div>');
+      $("#contactDetails").innerHTML = details.join("");
+      const links = [];
+      if (storeData.whatsapp) {
+        const number = storeData.whatsapp.replace(/\D/g, "");
+        if (number) links.push(`<a class="button" href="https://wa.me/${encodeURIComponent(number)}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>`);
+      }
+      if (storeData.email) links.push(`<a class="button button-outline" href="mailto:${encodeURIComponent(storeData.email)}">Email us</a>`);
+      if (!links.length) links.push('<a class="button" href="#products">Browse products</a>');
+      $("#contactActions").innerHTML = links.join("");
+    }
+    function renderProducts() {
+      const products = storeData.products || [];
+      const grid = $("#productGrid");
+      if (!products.length) {
+        grid.innerHTML = '<div class="notice" style="grid-column:1/-1">Our product collection is being updated. Please check back soon.</div>';
+        return;
+      }
+      grid.innerHTML = products.map(product => {
+        const image = product.image ? `<img src="${product.image}" alt="${escapeHTML(product.name)}">` : `<span class="product-symbol" aria-hidden="true">${escapeHTML(product.symbol || "✧")}</span>`;
+        const price = product.price ? `${escapeHTML(storeData.currency || "GHS")} ${escapeHTML(product.price)}` : "Price on request";
+        return `<article class="product-card"><div class="product-image">${image}</div><div class="product-body"><div class="product-category">${escapeHTML(product.category || "DCT collection")}</div><h3>${escapeHTML(product.name)}</h3><p>${escapeHTML(product.description || "")}</p><div class="product-foot"><span class="product-price">${price}</span><button class="quote-link" type="button" data-add-quote="${escapeHTML(product.id)}">Add to quote +</button></div></div></article>`;
+      }).join("");
+    }
+    function showStore() {
+      $("#storefront").classList.remove("hidden");
+      $("#adminView").classList.add("hidden");
+      document.body.classList.remove("admin-view");
+      window.scrollTo(0, 0);
+    }
+    async function showAdmin() {
+      $("#storefront").classList.add("hidden");
+      $("#adminView").classList.remove("hidden");
+      document.body.classList.add("admin-view");
+      $("#dashboardView").classList.add("hidden");
+      $("#logoutButton").classList.add("hidden");
+      $("#authView").classList.remove("hidden");
+      if (!backendConfigured) {
+        renderConfigRequired();
+        return;
+      }
+      try {
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData.session) { renderLogin(); return; }
+        currentUser = sessionData.session.user;
+        await verifyAdmin();
+        await loadStore();
+        renderBranding();
+        renderProducts();
+        startRealtimeUpdates();
+        renderDashboard();
+      } catch (error) {
+        currentUser = null;
+        await supabaseClient.auth.signOut();
+        renderLogin(error.message);
+      }
+      window.scrollTo(0, 0);
+    }
+    function renderConfigRequired() {
+      $("#authView").innerHTML = `<div class="auth-card"><div class="auth-logo"><img src="assets/dct-logo.jpg" alt="DCT logo"></div><div class="eyebrow" style="margin-top:16px">One-time setup</div><h1>Connect the shared store</h1><p>This is needed once before the same website data and visitor count can work across devices.</p><ol style="padding-left:20px;color:#c1cad6;font-size:.84rem;line-height:1.9"><li>Create a Supabase project and add its public URL and anon key in <code>supabase-config.js</code>.</li><li>Run <code>supabase/schema.sql</code> in its SQL Editor.</li><li>Publish the site using the <a class="gold" href="supabase/SETUP.md" target="_blank" rel="noopener">simple setup guide</a>, then create the owner login for <strong>${escapeHTML(ADMIN_EMAIL || "dctelectricals@gmail.com")}</strong>.</li></ol><div class="notice">Only the public anon key goes in the site. Never put a service-role key there.</div><a class="button button-outline" href="#home">Back to store</a></div>`;
+    }
+    function renderAuthError(message) {
+      renderLogin(message);
+    }
+    function renderLogin(message = "") {
+      $("#authView").innerHTML = `<div class="auth-card"><div class="auth-logo"><img src="assets/dct-logo.jpg" alt="DCT logo"></div><div class="eyebrow" style="margin-top:16px">Store administration</div><h1>Owner sign in</h1><p>This website has one approved admin account.</p><form id="loginForm"><div class="field"><label for="loginEmail">Admin email</label><input id="loginEmail" name="email" type="email" value="${escapeHTML(ADMIN_EMAIL)}" readonly></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required></div><div class="notice form-notice ${message ? "" : "hidden"}">${escapeHTML(message)}</div><button class="button" type="submit">Log in</button><button class="text-button" type="button" data-create-owner style="width:100%;margin-top:10px">First time? Create the owner login</button></form></div>`;
+    }
+    function renderOwnerSetup(message = "") {
+      $("#authView").innerHTML = `<div class="auth-card"><div class="auth-logo"><img src="assets/dct-logo.jpg" alt="DCT logo"></div><div class="eyebrow" style="margin-top:16px">Owner setup</div><h1>Create the one admin login</h1><p>This account is restricted to <strong>${escapeHTML(ADMIN_EMAIL)}</strong>. Choose your password here; do not share it in chat.</p><form id="ownerSetupForm"><div class="field"><label for="ownerPassword">Password (at least 10 characters)</label><input id="ownerPassword" name="password" type="password" autocomplete="new-password" minlength="10" required></div><div class="field"><label for="ownerPasswordConfirm">Confirm password</label><input id="ownerPasswordConfirm" name="confirm" type="password" autocomplete="new-password" minlength="10" required></div><div class="notice form-notice ${message ? "" : "hidden"}">${escapeHTML(message)}</div><button class="button" type="submit">Create owner login</button><button class="text-button" type="button" data-back-login style="width:100%;margin-top:10px">Back to sign in</button></form></div>`;
+    }
+    async function verifyAdmin() {
+      if (!currentUser?.email || currentUser.email.toLowerCase() !== ADMIN_EMAIL) {
+        throw new Error(`Only ${ADMIN_EMAIL} is authorized to administer this store.`);
+      }
+      const { data, error } = await supabaseClient.rpc("is_store_admin");
+      if (error) throw new Error("Could not verify admin access. Check that the Supabase schema is installed.");
+      if (!data) throw new Error(`Only ${ADMIN_EMAIL} is authorized to administer this store.`);
+    }
+    function renderDashboard() {
+      $("#authView").classList.add("hidden");
+      $("#dashboardView").classList.remove("hidden");
+      $("#logoutButton").classList.remove("hidden");
+      const body = currentAdminTab === "products" ? renderProductsAdmin() : currentAdminTab === "website" ? renderWebsiteAdmin() : currentAdminTab === "visitors" ? renderVisitorStats() : renderAccountAdmin();
+      $("#dashboardView").innerHTML = `<div class="admin-title-row"><div><div class="eyebrow">DCT Electricals & Lightings</div><h1>Store dashboard</h1><p>Signed in as ${escapeHTML(currentUser?.email || "")}. Changes are shared with the live storefront.</p></div><a class="button button-small button-outline" href="#home">Open storefront ↗</a></div><div class="admin-tabs"><button type="button" class="admin-tab ${currentAdminTab === "products" ? "active" : ""}" data-admin-tab="products">Products</button><button type="button" class="admin-tab ${currentAdminTab === "website" ? "active" : ""}" data-admin-tab="website">Website &amp; contact</button><button type="button" class="admin-tab ${currentAdminTab === "visitors" ? "active" : ""}" data-admin-tab="visitors">Visitor count</button><button type="button" class="admin-tab ${currentAdminTab === "account" ? "active" : ""}" data-admin-tab="account">My account</button></div>${body}`;
+      if (currentAdminTab === "visitors") loadVisitorStats();
+    }
+    function renderProductsAdmin() {
+      const products = storeData.products || [];
+      return `<section class="admin-card"><div style="display:flex;align-items:start;justify-content:space-between;gap:15px;margin-bottom:19px"><div><h2>Your products</h2><p style="margin:6px 0 0">Changes and uploaded photos are shared through your Supabase store.</p></div><button class="button button-small" type="button" data-add-product>+ Add product</button></div><div class="admin-product-list">${products.length ? products.map(product => `<div class="admin-product"><div class="admin-product-thumb">${product.image ? `<img src="${product.image}" alt="">` : escapeHTML(product.symbol || "✧")}</div><div class="admin-product-meta"><strong>${escapeHTML(product.name)}</strong><span>${escapeHTML(product.category || "Uncategorized")} · ${product.price ? `${escapeHTML(storeData.currency)} ${escapeHTML(product.price)}` : "Price on request"}</span></div><div class="admin-product-actions"><button type="button" data-edit-product="${escapeHTML(product.id)}">Edit</button><button class="delete-button" type="button" data-delete-product="${escapeHTML(product.id)}">Delete</button></div></div>`).join("") : '<p class="help-text">No products yet. Add your first product to display it on the storefront.</p>'}</div><div id="productEditor" style="margin-top:20px"></div></section>`;
+    }
+    function renderVisitorStats() {
+      return `<section class="admin-card"><h2>Website visitor count</h2><p>Total visits and estimated unique browsers since tracking was enabled.</p><div id="visitorStats" class="stat-grid" aria-live="polite"><div class="stat-card"><strong>…</strong><span>Total visits</span></div><div class="stat-card"><strong>…</strong><span>Estimated unique browsers</span></div></div><p id="visitorStatsNotice" class="help-text" style="margin:15px 0 0">Counting begins after the shared store is set up. One browser/device is counted as one visitor; the same person on another device may count again.</p></section>`;
+    }
+    async function loadVisitorStats() {
+      const { data, error } = await supabaseClient.rpc("get_store_visitor_stats");
+      const panel = $("#visitorStats");
+      if (!panel) return;
+      if (error) {
+        panel.innerHTML = `<p class="notice error">Could not load visitor totals: ${escapeHTML(error.message)}</p>`;
+        return;
+      }
+      const stats = Array.isArray(data) ? data[0] : data;
+      panel.innerHTML = `<div class="stat-card"><strong>${Number(stats?.total_views || 0).toLocaleString()}</strong><span>Total visits</span></div><div class="stat-card"><strong>${Number(stats?.unique_visitors || 0).toLocaleString()}</strong><span>Estimated unique browsers</span></div>`;
+    }
+    function renderWebsiteAdmin() {
+      const preview = (value, label) => `<div class="image-preview">${value || label === "logo" || label === "banner" ? `<img src="${value || (label === "logo" ? "assets/dct-logo.jpg" : "assets/dct-chandelier.jpg")}" alt="Current ${label}">` : "No image"}</div>`;
+      return `<form class="admin-card" id="websiteForm"><h2>Website &amp; contact details</h2><p>Update the shared public information. Contact and payment details can be added later.</p><div class="notice">Changes are saved to Supabase and are immediately available across devices.</div><div class="form-grid"><div class="field"><label for="siteBrand">Short brand name</label><input id="siteBrand" name="brand" value="${escapeHTML(storeData.brand)}"></div><div class="field"><label for="siteBusinessName">Business name</label><input id="siteBusinessName" name="businessName" value="${escapeHTML(storeData.businessName)}"></div><div class="field full"><label for="siteEyebrow">Small hero heading</label><input id="siteEyebrow" name="eyebrow" value="${escapeHTML(storeData.eyebrow)}"></div><div class="field full"><label for="siteHeadline">Main headline</label><input id="siteHeadline" name="headline" value="${escapeHTML((storeData.headline || "").replace(/<br\s*\/?\s*>/gi, " "))}"><span class="help-text">Plain text only. It will be shown as one headline; use a short phrase for the best fit.</span></div><div class="field full"><label for="siteIntro">Introductory text</label><textarea id="siteIntro" name="intro">${escapeHTML(storeData.intro)}</textarea></div><div class="field"><label for="sitePhone">Phone number</label><input id="sitePhone" name="phone" type="tel" value="${escapeHTML(storeData.phone)}"></div><div class="field"><label for="siteWhatsApp">WhatsApp number (include country code)</label><input id="siteWhatsApp" name="whatsapp" type="tel" value="${escapeHTML(storeData.whatsapp)}"></div><div class="field"><label for="siteEmail">Business email</label><input id="siteEmail" name="email" type="email" value="${escapeHTML(storeData.email)}"></div><div class="field"><label for="siteCurrency">Price currency label</label><input id="siteCurrency" name="currency" value="${escapeHTML(storeData.currency)}"></div><div class="field full"><label for="siteAddress">Address / service area</label><input id="siteAddress" name="address" value="${escapeHTML(storeData.address)}"></div><div class="field"><label>Business logo</label><div class="image-picker">${preview(storeData.logo, "logo")}<input type="file" id="logoUpload" accept="image/*"><button class="text-button" type="button" data-clear-image="logo">Remove image</button></div><span class="help-text">Choose an image from this device. Large photos are resized before upload.</span></div><div class="field"><label>Hero / banner image</label><div class="image-picker">${preview(storeData.heroImage, "banner")}<input type="file" id="heroUpload" accept="image/*"><button class="text-button" type="button" data-clear-image="heroImage">Remove image</button></div><span class="help-text">Choose a replacement from this device; the existing chandelier image is used if removed.</span></div></div><div class="notice form-notice hidden"></div><div class="form-actions"><button class="button" type="submit">Save website details</button></div></form>`;
+    }
+    function renderAccountAdmin() {
+      return `<section class="admin-card"><h2>Change my password</h2><p>Your password is managed securely by Supabase.</p><form id="passwordForm"><div class="form-grid"><div class="field"><label for="newPassword">New password</label><input id="newPassword" name="password" type="password" autocomplete="new-password" minlength="10" required></div><div class="field"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" name="confirm" type="password" autocomplete="new-password" minlength="10" required></div></div><div class="notice form-notice hidden"></div><div class="form-actions"><button class="button" type="submit">Update password</button></div></form><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:25px 0"><h2>Shared store data</h2><p style="margin:8px 0 0">Products, settings, and images are stored in the shared Supabase project. Admin permissions are checked by database policies, not by this page alone.</p></section>`;
+    }
+    function renderProductEditor(product = null) {
+      const editor = $("#productEditor");
+      if (!editor) return;
+      productImageDraft = product ? product.image || "" : "";
+      editor.innerHTML = `<form id="productForm" class="admin-card"><h2>${product ? "Edit product" : "Add a product"}</h2><div class="form-grid" style="margin-top:17px"><div class="field"><label for="productName">Product name</label><input id="productName" name="name" required maxlength="90" value="${escapeHTML(product ? product.name : "")}"></div><div class="field"><label for="productCategory">Category</label><input id="productCategory" name="category" maxlength="50" value="${escapeHTML(product ? product.category : "")}" placeholder="Lighting, Electricals..."></div><div class="field"><label for="productPrice">Price (optional)</label><input id="productPrice" name="price" inputmode="decimal" value="${escapeHTML(product ? product.price : "")}" placeholder="Leave blank for price on request"></div><div class="field"><label for="productSymbol">Icon when no photo is added</label><input id="productSymbol" name="symbol" maxlength="4" value="${escapeHTML(product ? product.symbol || "✧" : "✧")}"></div><div class="field full"><label for="productDescription">Short description</label><textarea id="productDescription" name="description" maxlength="240">${escapeHTML(product ? product.description : "")}</textarea></div><div class="field full"><label>Product photo</label><div class="image-picker"><div class="image-preview" id="productImagePreview">${productImageDraft ? `<img src="${productImageDraft}" alt="Current product">` : "No image"}</div><input type="file" id="productImageUpload" accept="image/*"><button class="text-button" type="button" data-clear-product-image>Remove image</button></div><span class="help-text">Select an image from your phone or computer; no code or file path is needed.</span></div></div><div class="notice form-notice hidden"></div><div class="form-actions"><button class="button" type="submit">Save product</button><button class="button button-outline" type="button" data-cancel-editor>Cancel</button></div></form>`;
+      editor.dataset.editId = product ? product.id : "";
+    }
+    async function resizeImage(file) {
+      if (!file || !file.type.startsWith("image/")) throw new Error("Choose a supported image file.");
+      if (file.size > 20 * 1024 * 1024) throw new Error("Choose an image smaller than 20 MB.");
+      const image = await new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("This image could not be opened. Try a JPG or PNG file.")); };
+        img.src = url;
+      });
+      const scale = Math.min(1, 1500 / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Image processing is unavailable in this browser.");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/webp", .84);
+    }
+    function addToQuote(id) {
+      const product = (storeData.products || []).find(item => item.id === id);
+      if (!product) return;
+      quoteCart.push(product);
+      $("#quoteCount").textContent = String(quoteCart.length);
+      showToast(`${product.name} added to your quote list.`);
+    }
+    function renderQuoteItems() {
+      $("#quoteItems").innerHTML = quoteCart.length ? quoteCart.map((item, index) => `<div class="quote-item"><span>${escapeHTML(item.name)}</span><button type="button" data-remove-quote="${index}">Remove</button></div>`).join("") : '<div class="notice">No products selected yet. You can still send us a general enquiry.</div>';
+      $("#quoteCount").textContent = String(quoteCart.length);
+    }
+    function openQuote() {
+      renderQuoteItems();
+      $("#quoteNotice").classList.add("hidden");
+      $("#quoteModal").classList.remove("hidden");
+      $("#customerName").focus();
+    }
+    function publicImageUrl(path, fallback) {
+      return path && supabaseClient
+        ? supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl
+        : fallback;
+    }
+    async function loadStore() {
+      if (!backendConfigured) {
+        storeData = structuredClone(defaultStore);
+        return;
+      }
+      const [settingsResult, productsResult] = await Promise.all([
+        supabaseClient.from("store_settings").select("*").eq("id", 1).single(),
+        supabaseClient.from("products").select("*").order("position").order("created_at")
+      ]);
+      if (settingsResult.error) throw settingsResult.error;
+      if (productsResult.error) throw productsResult.error;
+      const settings = settingsResult.data;
+      storeData = {
+        ...defaultStore,
+        brand: settings.brand,
+        businessName: settings.business_name,
+        eyebrow: settings.eyebrow,
+        headline: settings.headline,
+        intro: settings.intro,
+        phone: settings.phone,
+        whatsapp: settings.whatsapp,
+        email: settings.email,
+        address: settings.address,
+        currency: settings.currency,
+        logoPath: settings.logo_path,
+        heroImagePath: settings.hero_image_path,
+        logo: publicImageUrl(settings.logo_path, ""),
+        heroImage: publicImageUrl(settings.hero_image_path, ""),
+        products: productsResult.data.map(product => ({
+          id: product.id,
+          name: product.name,
+          category: product.category,
+          description: product.description,
+          price: product.price,
+          symbol: product.symbol,
+          imagePath: product.image_path,
+          image: publicImageUrl(product.image_path, "")
+        }))
+      };
+    }
+    async function uploadImage(dataUrl, folder) {
+      const response = await fetch(dataUrl);
+      if (!response.ok) throw new Error("Could not prepare the selected image for upload.");
+      const blob = await response.blob();
+      const contentType = blob.type || "image/png";
+      const extension = contentType === "image/webp" ? "webp" : "png";
+      const id = createUuid();
+      const path = `${folder}/${id}.${extension}`;
+      const { error } = await supabaseClient.storage.from(IMAGE_BUCKET).upload(path, blob, {
+        cacheControl: "3600",
+        contentType,
+        upsert: false
+      });
+      if (error) throw error;
+      return path;
+    }
+    async function removeStoredImages(paths) {
+      const existing = paths.filter(Boolean);
+      if (!existing.length) return;
+      const { error } = await supabaseClient.storage.from(IMAGE_BUCKET).remove(existing);
+      if (error) showToast(`Saved the change, but an old image could not be removed: ${error.message}`);
+    }
+    async function refreshPublicStore() {
+      try {
+        await loadStore();
+        renderBranding();
+        renderProducts();
+      } catch (error) {
+        showToast(`Could not refresh shared store data: ${error.message}`);
+      }
+    }
+    function startRealtimeUpdates() {
+      if (!backendConfigured || liveChannel) return;
+      liveChannel = supabaseClient.channel("dct-store-updates")
+        .on("postgres_changes", { event: "*", schema: "public", table: "products" }, refreshPublicStore)
+        .on("postgres_changes", { event: "*", schema: "public", table: "store_settings" }, refreshPublicStore)
+        .subscribe(status => {
+          if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+            showToast("Live refresh is temporarily unavailable. Reload the page to see the latest store changes.");
+          }
+        });
+    }
+    function getOrCreateBrowserId(storage, key) {
+      let id = storage.getItem(key);
+      if (!/^[\da-f]{8}-([\da-f]{4}-){3}[\da-f]{12}$/i.test(id || "")) {
+        id = createUuid();
+        storage.setItem(key, id);
+      }
+      return id;
+    }
+    function createUuid() {
+      if (crypto.randomUUID) return crypto.randomUUID();
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+      return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    }
+    async function recordPageView() {
+      if (!backendConfigured || window.location.hash === "#admin") return;
+      try {
+        const visitorId = getOrCreateBrowserId(localStorage, "dct-store-visitor-id");
+        const visitId = getOrCreateBrowserId(sessionStorage, "dct-store-visit-id");
+        const { error } = await supabaseClient.rpc("record_store_visit", {
+          p_visitor_id: visitorId,
+          p_visit_id: visitId
+        });
+        if (error) throw error;
+      } catch (error) {
+        showToast(`Visitor count could not be updated: ${error.message}`);
+      }
+    }
+    function onRouteChange() {
+      if (window.location.hash === "#admin") showAdmin();
+      else { showStore(); recordPageView(); }
+    }
+
+    document.addEventListener("click", async event => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      if (target.closest("[data-create-owner]")) { renderOwnerSetup(); return; }
+      if (target.closest("[data-back-login]")) { renderLogin(); return; }
+      const tab = target.closest("[data-admin-tab]");
+      if (tab) { currentAdminTab = tab.dataset.adminTab; renderDashboard(); return; }
+      if (target.closest("[data-add-product]")) { renderProductEditor(); $("#productName").focus(); return; }
+      const edit = target.closest("[data-edit-product]");
+      if (edit) { const product = storeData.products.find(item => item.id === edit.dataset.editProduct); if (product) { renderProductEditor(product); $("#productName").focus(); } return; }
+      const remove = target.closest("[data-delete-product]");
+      if (remove) {
+        const product = storeData.products.find(item => item.id === remove.dataset.deleteProduct);
+        if (!product || !window.confirm(`Delete "${product.name}" from the storefront?`)) return;
+        try {
+          const { error } = await supabaseClient.from("products").delete().eq("id", product.id);
+          if (error) throw error;
+          await removeStoredImages([product.imagePath]);
+          await loadStore();
+          renderDashboard();
+          renderProducts();
+          showToast("Product deleted from the shared storefront.");
+        }
+        catch (error) { showToast(error.message); }
+        return;
+      }
+      if (target.closest("[data-cancel-editor]")) { const editor = $("#productEditor"); if (editor) editor.innerHTML = ""; return; }
+      if (target.closest("[data-clear-product-image]")) { productImageDraft = ""; $("#productImagePreview").textContent = "No image"; const picker = $("#productImageUpload"); if (picker) picker.value = ""; return; }
+      const clearImage = target.closest("[data-clear-image]");
+      if (clearImage) {
+        siteImageDraft[clearImage.dataset.clearImage] = "";
+        const preview = clearImage.parentElement.querySelector(".image-preview");
+        if (preview) preview.textContent = "No image";
+        const fileInput = clearImage.dataset.clearImage === "logo" ? $("#logoUpload") : $("#heroUpload");
+        if (fileInput) fileInput.value = "";
+        return;
+      }
+      const addQuote = target.closest("[data-add-quote]");
+      if (addQuote) { addToQuote(addQuote.dataset.addQuote); return; }
+      const removeQuote = target.closest("[data-remove-quote]");
+      if (removeQuote) { quoteCart.splice(Number(removeQuote.dataset.removeQuote), 1); renderQuoteItems(); return; }
+      if (target.closest("#quoteOpen")) { openQuote(); return; }
+      if (target.closest("#quoteClose") || target.id === "quoteModal") { $("#quoteModal").classList.add("hidden"); return; }
+      if (target.closest("#logoutButton")) {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) { showToast(`Could not sign out: ${error.message}`); return; }
+        currentUser = null;
+        currentAdminTab = "products";
+        renderLogin();
+        $("#dashboardView").classList.add("hidden");
+        $("#authView").classList.remove("hidden");
+        $("#logoutButton").classList.add("hidden");
+      }
+      if (target.closest("#menuToggle")) {
+        const nav = $("#siteNav");
+        const open = nav.classList.toggle("open");
+        $("#menuToggle").setAttribute("aria-expanded", String(open));
+      }
+    });
+
+    document.addEventListener("change", async event => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || input.type !== "file" || !input.files || !input.files[0]) return;
+      try {
+        const imageData = await resizeImage(input.files[0]);
+        if (input.id === "productImageUpload") {
+          productImageDraft = imageData;
+          $("#productImagePreview").innerHTML = `<img src="${imageData}" alt="Selected product image">`;
+        } else if (input.id === "logoUpload" || input.id === "heroUpload") {
+          const key = input.id === "logoUpload" ? "logo" : "heroImage";
+          siteImageDraft[key] = imageData;
+          const preview = input.parentElement.querySelector(".image-preview");
+          preview.innerHTML = `<img src="${imageData}" alt="Selected ${key}">`;
+        }
+      } catch (error) {
+        showToast(error.message);
+        input.value = "";
+      }
+    });
+
+    document.addEventListener("submit", async event => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      event.preventDefault();
+      if (form.id === "loginForm") {
+        const data = new FormData(form);
+        const email = cleanText(data.get("email")).toLowerCase();
+        const password = String(data.get("password") || "");
+        if (email !== ADMIN_EMAIL) { showError(form, `Only ${ADMIN_EMAIL} can sign in as the store admin.`); return; }
+        try {
+          const { data: signInData, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          currentUser = signInData.user;
+          await verifyAdmin();
+          await loadStore();
+          renderBranding();
+          renderProducts();
+          startRealtimeUpdates();
+          currentAdminTab = "products";
+          renderDashboard();
+        } catch (error) {
+          await supabaseClient.auth.signOut();
+          currentUser = null;
+          showError(form, error.message);
+        }
+      } else if (form.id === "ownerSetupForm") {
+        const data = new FormData(form);
+        const password = String(data.get("password") || "");
+        const confirm = String(data.get("confirm") || "");
+        if (password.length < 10) { showError(form, "Use a password with at least 10 characters."); return; }
+        if (password !== confirm) { showError(form, "The passwords do not match."); return; }
+        try {
+          const { data: signupData, error } = await supabaseClient.auth.signUp({
+            email: ADMIN_EMAIL,
+            password,
+            options: { emailRedirectTo: `${window.location.origin}${window.location.pathname}` }
+          });
+          if (error) throw error;
+          if (signupData.session && signupData.user) {
+            currentUser = signupData.user;
+            await verifyAdmin();
+            await loadStore();
+            renderBranding();
+            renderProducts();
+            startRealtimeUpdates();
+            currentAdminTab = "products";
+            renderDashboard();
+          } else if (signupData.user?.identities?.length === 0) {
+            setFormNotice(form, "The owner login has already been created. Go back and sign in with its password.");
+          } else {
+            setFormNotice(form, `A confirmation link has been sent to ${ADMIN_EMAIL}. Open it on this website, then sign in.`);
+          }
+        } catch (error) { showError(form, error.message); }
+      } else if (form.id === "productForm") {
+        const data = new FormData(form);
+        const name = cleanText(data.get("name"));
+        if (!name) { showError(form, "Enter a product name."); return; }
+        const editId = $("#productEditor").dataset.editId;
+        const existing = storeData.products.find(item => item.id === editId);
+        const oldImagePath = existing?.imagePath || null;
+        const imageChanged = productImageDraft !== (existing?.image || "");
+        let imagePath = oldImagePath;
+        let uploadedPath = null;
+        let saved = false;
+        try {
+          if (imageChanged) {
+            imagePath = productImageDraft.startsWith("data:") ? await uploadImage(productImageDraft, "products") : null;
+            uploadedPath = imagePath;
+          }
+          const record = {
+            name,
+            category: cleanText(data.get("category")),
+            description: cleanText(data.get("description")),
+            price: cleanText(data.get("price")),
+            symbol: cleanText(data.get("symbol")) || "✧",
+            image_path: imagePath,
+            updated_at: new Date().toISOString()
+          };
+          const result = existing
+            ? await supabaseClient.from("products").update(record).eq("id", existing.id)
+            : await supabaseClient.from("products").insert({ ...record, position: (storeData.products.length + 1) * 10 });
+          if (result.error) throw result.error;
+          saved = true;
+          if (imageChanged && oldImagePath) await removeStoredImages([oldImagePath]);
+          await loadStore();
+          renderDashboard();
+          renderProducts();
+          showToast(existing ? "Product updated on the shared storefront." : "Product added to the shared storefront.");
+        } catch (error) {
+          if (!saved && uploadedPath) await removeStoredImages([uploadedPath]);
+          showError(form, saved ? `Saved, but the latest shared data could not be reloaded. Refresh the page. ${error.message}` : error.message);
+        }
+      } else if (form.id === "websiteForm") {
+        const data = new FormData(form);
+        const headline = cleanText(data.get("headline"));
+        if (!headline) { showError(form, "Enter a headline for your storefront."); return; }
+        const uploadedPaths = [];
+        const previousPaths = [];
+        let saved = false;
+        try {
+          const nextLogoPath = siteImageDraft.logo === null ? storeData.logoPath : siteImageDraft.logo.startsWith("data:") ? await uploadImage(siteImageDraft.logo, "site") : null;
+          if (siteImageDraft.logo?.startsWith("data:")) uploadedPaths.push(nextLogoPath);
+          if (siteImageDraft.logo !== null && storeData.logoPath) previousPaths.push(storeData.logoPath);
+          const nextHeroPath = siteImageDraft.heroImage === null ? storeData.heroImagePath : siteImageDraft.heroImage.startsWith("data:") ? await uploadImage(siteImageDraft.heroImage, "site") : null;
+          if (siteImageDraft.heroImage?.startsWith("data:")) uploadedPaths.push(nextHeroPath);
+          if (siteImageDraft.heroImage !== null && storeData.heroImagePath) previousPaths.push(storeData.heroImagePath);
+          const { error } = await supabaseClient.from("store_settings").update({
+            brand: cleanText(data.get("brand")) || "D.C.T",
+            business_name: cleanText(data.get("businessName")) || "DCT Electricals and Lightings",
+            eyebrow: cleanText(data.get("eyebrow")),
+            headline,
+            intro: cleanText(data.get("intro")),
+            phone: cleanText(data.get("phone")),
+            whatsapp: cleanText(data.get("whatsapp")),
+            email: cleanText(data.get("email")),
+            address: cleanText(data.get("address")),
+            currency: cleanText(data.get("currency")) || "GHS",
+            logo_path: nextLogoPath,
+            hero_image_path: nextHeroPath,
+            updated_at: new Date().toISOString()
+          }).eq("id", 1);
+          if (error) throw error;
+          saved = true;
+          await removeStoredImages(previousPaths);
+          await loadStore();
+          renderBranding();
+          renderProducts();
+          siteImageDraft = { logo: null, heroImage: null };
+          renderDashboard();
+          showToast("Website and contact details saved to the shared store.");
+        } catch (error) {
+          if (!saved) await removeStoredImages(uploadedPaths);
+          showError(form, saved ? `Saved, but the latest shared data could not be reloaded. Refresh the page. ${error.message}` : error.message);
+        }
+      } else if (form.id === "passwordForm") {
+        const data = new FormData(form);
+        const password = String(data.get("password") || "");
+        const confirm = String(data.get("confirm") || "");
+        if (password.length < 10) { showError(form, "New password must contain at least 10 characters."); return; }
+        if (password !== confirm) { showError(form, "The new passwords do not match."); return; }
+        const { error } = await supabaseClient.auth.updateUser({ password });
+        if (error) showError(form, error.message);
+        else { renderDashboard(); showToast("Your password has been updated."); }
+      } else if (form.id === "quoteForm") {
+        const data = new FormData(form);
+        const name = cleanText(data.get("name"));
+        const contact = cleanText(data.get("contact"));
+        const message = cleanText(data.get("message"));
+        const items = quoteCart.map(item => `• ${item.name}${item.price ? ` — ${storeData.currency} ${item.price}` : ""}`).join("\n");
+        const body = [`Hello ${storeData.businessName || "DCT"},`, "", `My name is ${name}.`, `My contact: ${contact}`, "", "I would like to enquire about:", items || "Please contact me about your products.", "", message ? `Additional details: ${message}` : ""].filter(Boolean).join("\n");
+        const notice = $("#quoteNotice");
+        if (storeData.whatsapp && storeData.whatsapp.replace(/\D/g, "")) {
+          window.open(`https://wa.me/${storeData.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+          notice.textContent = "Your enquiry is ready in WhatsApp. Review it there and press Send.";
+          notice.classList.remove("hidden", "error");
+        } else if (storeData.email) {
+          window.location.href = `mailto:${encodeURIComponent(storeData.email)}?subject=${encodeURIComponent("Product enquiry for DCT")}&body=${encodeURIComponent(body)}`;
+          notice.textContent = "Your enquiry is ready in your email app. Review it there and press Send.";
+          notice.classList.remove("hidden", "error");
+        } else {
+          notice.textContent = "DCT's WhatsApp number or email has not been added yet. The admin can add it under Admin → Website & contact.";
+          notice.classList.remove("hidden");
+          notice.classList.add("error");
+          return;
+        }
+      }
+    });
+
+    window.addEventListener("hashchange", onRouteChange);
+    $("#year").textContent = String(new Date().getFullYear());
+    $("#quoteOpen").addEventListener("click", openQuote);
+    $("#quoteClose").addEventListener("click", () => $("#quoteModal").classList.add("hidden"));
+    $("#quoteModal").addEventListener("click", event => { if (event.target === $("#quoteModal")) $("#quoteModal").classList.add("hidden"); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") $("#quoteModal").classList.add("hidden"); });
+    (async function init() {
+      try {
+        await loadStore();
+      } catch (error) {
+        storeData = structuredClone(defaultStore);
+        showToast(`Could not load the shared store. Check its Supabase setup: ${error.message}`);
+      }
+      renderBranding();
+      renderProducts();
+      startRealtimeUpdates();
+      onRouteChange();
+    })();
+  </script>
+</body>
+</html>
